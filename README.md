@@ -1,133 +1,42 @@
 # FACEIT Overlay Studio
 
-A free, open-source CS2 streaming overlay with live FACEIT statistics, customizable widgets and animated events.
-
-**Made by Faustinas.**
+**Made by Faustinas.** An independent, lightweight CS2 streaming overlay for OBS and browser-source compatible streaming tools. No cloud account, backend hosting, paid dependencies, tracking, or preconfigured player is required. The demo mode works offline.
 
 ## Features
 
-- Live FACEIT ELO and skill level
-- Average K/D ratio
-- Session wins, losses and ELO change
-- Animated ACE, CLUTCH, MATCH WIN and LEVEL UP alerts
-- Customizable colors, widget sizes and positions
-- Interactive overlay preview
-- OBS Browser Source integration
-- Offline demo mode
-- Lightweight local server with no external npm dependencies
+- FACEIT nickname, skill level, ELO, session ELO change, session wins/losses and lifetime average K/D.
+- Customizable transparent statistics and event browser sources, with drag-to-position preview, scale, colors and field visibility.
+- Manual animated ACE, CLUTCH, MATCH WIN and LEVEL UP events. Live data automatically triggers match win or level-up alerts when the relevant value increases; if both increase in one refresh, level-up takes precedence.
+- Live FACEIT refresh every 60 seconds; demo simulations, explicit session reset and connection status. The session begins on successful connection, not midnight. Session record is the difference between lifetime match/win counters (non-wins count as losses).
+- Appearance and placement settings are stored locally in the dashboard browser. The key is held only in server RAM and must be entered again if the process restarts. Switching to Demo clears the key from application state.
 
-## Requirements
+## Quick start
 
-- Node.js 22 or newer
-- A FACEIT account
-- Your own FACEIT API key for live statistics
-- OBS Studio or compatible streaming software
+1. Install [Node.js 22 or newer](https://nodejs.org/) and extract this project.
+2. In the project folder run `npm start` (no `npm install` is needed).
+3. Open `http://127.0.0.1:3210` in a browser. The default is **Demo Player**, not real FACEIT data. You can try the interface without an API key.
+4. Open [FACEIT Developer Portal](https://developers.faceit.com/), create your own app in App Studio and obtain your own **server-side Data API key**. See [official API key guidance](https://docs.faceit.com/getting-started/authentication/api-keys/).
+5. In Overlay Studio, enter your own FACEIT nickname and paste your own key, then select **Connect player**. A valid key and publicly accessible CS2 profile/stats are required. The application cannot issue keys itself.
+6. In OBS, add two browser sources with the URLs from **Widget links**. Set each source to **1920 × 1080** (or your matching 16:9 canvas). Stats are at `/overlay`; alerts are at `/events`. Keep the Node server running while streaming. TikTok LIVE Studio support depends on version and availability of browser/link sources.
+7. Adjust colors and visible fields, drag widgets in the preview, and trigger events using the buttons. Your key never belongs in the OBS browser source URL.
 
-## Installation
+Windows users can also double-click `START_WINDOWS.bat` after installing Node.js. macOS/Linux: `npm start` in Terminal. If port 3210 is unavailable, choose your own: `PORT=3211 npm start` on macOS/Linux, or `$env:PORT=3211; npm start` in PowerShell. Use that port in the browser links.
 
-1. Download this repository as a ZIP file.
-2. Extract the files to your computer.
-3. Install Node.js from https://nodejs.org/
-4. Open a terminal inside the project folder.
-5. Run:
+## Privacy and security
 
-```bash
-npm start
-```
+This distribution is a clean-room implementation. It contains no personal player IDs, API keys, tokens, private server addresses, accounts or machine-specific settings. The only configured local address is the standard loopback address `127.0.0.1`. The web server binds exclusively to loopback; it is not intended to be exposed to a LAN or the public internet. The browser sends the API key to the local Node server; Node uses it only in the Authorization header of HTTPS requests to FACEIT. The public state response contains only the displayed profile statistics, not the key or the internal player ID. The app does not intentionally write keys to disk or logs; the operating system/browser may have its own memory, autofill or diagnostic behavior. Trust your local computer and streaming software. Do not expose this service through a tunnel, proxy or port-forward.
 
-Windows users can also run `START_WINDOWS.bat`.
-
-6. Open http://127.0.0.1:3210 in your browser.
-
-## FACEIT Configuration
-
-1. Visit https://developers.faceit.com/
-2. Sign in to your FACEIT account.
-3. Create an application in App Studio.
-4. Generate a server-side API key.
-5. Open FACEIT Overlay Studio.
-6. Enter your FACEIT nickname and API key.
-7. Click **Connect player**.
-
-Each user must provide their own API key.
-
-## OBS Configuration
-
-1. Open OBS Studio.
-2. Add a new Browser Source.
-3. Enter the statistics overlay URL:
-
-```
-http://127.0.0.1:3210/overlay
-```
-
-4. Set the dimensions to 1920 × 1080.
-5. Add another Browser Source for animated events:
-
-```
-http://127.0.0.1:3210/events
-```
-
-6. Keep FACEIT Overlay Studio running while streaming.
-
-## Customization
-
-The dashboard allows you to:
-
-- Drag widgets around the preview
-- Change accent colors
-- Adjust widget size
-- Enable or disable individual statistics
-- Reset session statistics
-- Manually trigger animated events
-- Simulate match results in demo mode
-
-Live FACEIT statistics are refreshed every 60 seconds.
-
-MATCH WIN and LEVEL UP alerts can trigger automatically.
-ACE and CLUTCH alerts are currently triggered manually.
-
-## Privacy and Security
-
-- No preconfigured personal accounts
-- No embedded API keys or credentials
-- No tracking or analytics
-- No external hosting required
-- API keys are held in local server memory
-- All server operations are restricted to the local computer
-
-Never share your API key or expose the local server publicly.
+This is not a game client modification, does not read game memory, and does not automate gameplay. ACE and clutch alerts require manual triggering; no CS2 game-state integration is included. API stats may be delayed or temporarily unavailable. The live integration uses documented endpoints and is tested with mock responses; a real API key is needed to validate it against FACEIT's live service.
 
 ## Development
 
-Run the automated tests:
-
-```bash
+```sh
 npm test
+npm start
 ```
 
-The live FACEIT integration has been tested with simulated API responses. Real API credentials are required to verify live connectivity.
-
-## Contributing
-
-Contributions are welcome!
-
-1. Fork the repository.
-2. Create a new branch.
-3. Implement your changes.
-4. Run the tests.
-5. Submit a pull request.
-
-Feel free to report bugs or suggest improvements using GitHub Issues.
+No third-party npm packages are required. See [FACEIT Data API documentation](https://docs.faceit.com/api/data/). Customizations and contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) before reporting issues.
 
 ## License
 
-This project is released under the MIT License.
-
-## Disclaimer
-
-This is an independent community project and is not affiliated with or endorsed by FACEIT or Valve.
-
----
-
-**Made with passion by Faustinas.**
+MIT. This is an unofficial community project, not affiliated with or endorsed by FACEIT or Valve. Their names belong to their respective owners. **Made by Faustinas.**
