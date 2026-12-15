@@ -1,0 +1,1 @@
+{"name":"faceit-overlay-studio","version":"1.0.0","private":true,"description":"Local, customizable CS2 FACEIT stream overlays","type":"module","scripts":{"start":"node src/server.js","test":"node --test"},"engines":{"node":">=22"},"license":"MIT","author":"Faustinas"}
